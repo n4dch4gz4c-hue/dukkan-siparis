@@ -3,34 +3,162 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dükkan Sipariş</title>
+  <title>Kızılkayalar Caddebostan - Sipariş</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50">
-  <header class="bg-orange-500 text-white p-4 text-center">
-    <h1 class="text-2xl font-bold">Dükkan Adı</h1>
-    <p>Kendi kanalınızdan sipariş verin</p>
+  <header class="bg-red-600 text-white p-4 text-center">
+    <h1 class="text-2xl font-bold">Kızılkayalar Caddebostan</h1>
+    <p>Islak Hamburgerin Mucidi | Komisyonsuz Sipariş</p>
   </header>
 
   <main class="p-4 max-w-2xl mx-auto">
     <h2 class="text-xl font-semibold mb-4">Menü</h2>
-    <div id="menu" class="space-y-4">
-      <!-- Ürünler buraya gelecek -->
-      <div class="bg-white p-4 rounded shadow flex justify-between items-center">
-        <div>
-          <h3 class="font-medium">Örnek Ürün</h3>
-          <p class="text-sm text-gray-600">Açıklama</p>
-          <p class="font-bold">120 TL</p>
+    <div id="menu" class="space-y-6">
+      <!-- Burgerler -->
+      <div>
+        <h3 class="text-lg font-bold text-red-700 mb-2">BURGERLERİMİZ</h3>
+        <div class="space-y-3">
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Islak Hamburger</h4><p class="text-sm text-gray-600">Özel soslu, buharlı</p><p class="font-bold">160 TL</p></div>
+            <button onclick="addToCart('Islak Hamburger', 160)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Islak Çizburger</h4><p class="text-sm text-gray-600">Kaşarlı</p><p class="font-bold">185 TL</p></div>
+            <button onclick="addToCart('Islak Çizburger', 185)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Islak Lüksburger (Amerikanlı)</h4><p class="text-sm text-gray-600">Amerikan salatalı</p><p class="font-bold">210 TL</p></div>
+            <button onclick="addToCart('Islak Lüksburger', 210)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
         </div>
-        <button onclick="addToCart('Ornek Urun', 120)" class="bg-orange-500 text-white px-4 py-2 rounded">Ekle</button>
+      </div>
+
+      <!-- Et Döner -->
+      <div>
+        <h3 class="text-lg font-bold text-red-700 mb-2">ET DÖNERLERİMİZ</h3>
+        <div class="space-y-3">
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Dürüm</h4><p class="font-bold">180 TL</p></div>
+            <button onclick="addToCart('Et Döner Dürüm', 180)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Kaşarlı Dürüm</h4><p class="font-bold">200 TL</p></div>
+            <button onclick="addToCart('Kaşarlı Et Dürüm', 200)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Tombik Pide</h4><p class="font-bold">220 TL</p></div>
+            <button onclick="addToCart('Et Döner Tombik', 220)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Yarım Ekmek</h4><p class="font-bold">150 TL</p></div>
+            <button onclick="addToCart('Et Döner Yarım Ekmek', 150)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Sandviç</h4><p class="font-bold">140 TL</p></div>
+            <button onclick="addToCart('Et Döner Sandviç', 140)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Porsiyon</h4><p class="font-bold">250 TL</p></div>
+            <button onclick="addToCart('Et Döner Porsiyon', 250)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Pilavüstü</h4><p class="font-bold">280 TL</p></div>
+            <button onclick="addToCart('Et Döner Pilavüstü', 280)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tavuk Döner -->
+      <div>
+        <h3 class="text-lg font-bold text-red-700 mb-2">TAVUK DÖNERLERİMİZ</h3>
+        <div class="space-y-3">
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Dürüm</h4><p class="font-bold">160 TL</p></div>
+            <button onclick="addToCart('Tavuk Döner Dürüm', 160)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Kaşarlı Dürüm</h4><p class="font-bold">180 TL</p></div>
+            <button onclick="addToCart('Kaşarlı Tavuk Dürüm', 180)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Tombik Pide</h4><p class="font-bold">200 TL</p></div>
+            <button onclick="addToCart('Tavuk Döner Tombik', 200)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sandviçler -->
+      <div>
+        <h3 class="text-lg font-bold text-red-700 mb-2">SANDVİÇLER / APERATİFLER</h3>
+        <div class="space-y-3">
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Sosisli</h4><p class="font-bold">90 TL</p></div>
+            <button onclick="addToCart('Sosisli', 90)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Patso</h4><p class="font-bold">100 TL</p></div>
+            <button onclick="addToCart('Patso', 100)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Kaşarlı Patso</h4><p class="font-bold">120 TL</p></div>
+            <button onclick="addToCart('Kaşarlı Patso', 120)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Patates Kızartması</h4><p class="font-bold">70 TL</p></div>
+            <button onclick="addToCart('Patates Kızartması', 70)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tostlar -->
+      <div>
+        <h3 class="text-lg font-bold text-red-700 mb-2">TOSTLARIMIZ</h3>
+        <div class="space-y-3">
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Kaşarlı Tost</h4><p class="font-bold">80 TL</p></div>
+            <button onclick="addToCart('Kaşarlı Tost', 80)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Sucuklu Tost</h4><p class="font-bold">100 TL</p></div>
+            <button onclick="addToCart('Sucuklu Tost', 100)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Karışık Tost</h4><p class="font-bold">110 TL</p></div>
+            <button onclick="addToCart('Karışık Tost', 110)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- İçecekler -->
+      <div>
+        <h3 class="text-lg font-bold text-red-700 mb-2">İÇECEKLER</h3>
+        <div class="space-y-3">
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">El Yapımı Ayran</h4><p class="font-bold">40 TL</p></div>
+            <button onclick="addToCart('El Yapımı Ayran', 40)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Limonata</h4><p class="font-bold">50 TL</p></div>
+            <button onclick="addToCart('Limonata', 50)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Coca Cola</h4><p class="font-bold">45 TL</p></div>
+            <button onclick="addToCart('Coca Cola', 45)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+          <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+            <div><h4 class="font-medium">Su</h4><p class="font-bold">20 TL</p></div>
+            <button onclick="addToCart('Su', 20)" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Ekle</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div id="cart" class="mt-8 bg-white p-4 rounded shadow">
+    <div id="cart" class="mt-8 bg-white p-4 rounded shadow sticky bottom-4">
       <h2 class="text-xl font-semibold">Sepet</h2>
-      <ul id="cart-items" class="my-2"></ul>
+      <ul id="cart-items" class="my-2 text-sm"></ul>
       <p class="font-bold">Toplam: <span id="total">0</span> TL</p>
-      <button onclick="placeOrder()" class="mt-4 w-full bg-green-500 text-white py-2 rounded">Siparişi Gönder</button>
+      <button onclick="placeOrder()" class="mt-4 w-full bg-green-600 text-white py-2 rounded font-medium">Siparişi Gönder</button>
     </div>
   </main>
 
@@ -42,13 +170,13 @@
     }
     function updateCart() {
       const ul = document.getElementById('cart-items');
-      ul.innerHTML = cart.map(item => `<li>${item.name} - ${item.price} TL</li>`).join('');
+      ul.innerHTML = cart.map(item => `<li class="py-1 border-b">${item.name} - ${item.price} TL</li>`).join('');
       const total = cart.reduce((sum, item) => sum + item.price, 0);
       document.getElementById('total').textContent = total;
     }
     function placeOrder() {
       if (cart.length === 0) return alert('Sepet boş');
-      alert('Sipariş alındı! (Firebase bağlantısı sonra eklenecek)');
+      alert('Sipariş alındı! (Firebase sonra eklenecek)\nToplam: ' + document.getElementById('total').textContent + ' TL');
       cart = [];
       updateCart();
     }
