@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dükkan Sipariş</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-orange-500 text-white p-4 text-center">
+    <h1 class="text-2xl font-bold">Dükkan Adı</h1>
+    <p>Kendi kanalınızdan sipariş verin</p>
+  </header>
+
+  <main class="p-4 max-w-2xl mx-auto">
+    <h2 class="text-xl font-semibold mb-4">Menü</h2>
+    <div id="menu" class="space-y-4">
+      <!-- Ürünler buraya gelecek -->
+      <div class="bg-white p-4 rounded shadow flex justify-between items-center">
+        <div>
+          <h3 class="font-medium">Örnek Ürün</h3>
+          <p class="text-sm text-gray-600">Açıklama</p>
+          <p class="font-bold">120 TL</p>
+        </div>
+        <button onclick="addToCart('Ornek Urun', 120)" class="bg-orange-500 text-white px-4 py-2 rounded">Ekle</button>
+      </div>
+    </div>
+
+    <div id="cart" class="mt-8 bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-semibold">Sepet</h2>
+      <ul id="cart-items" class="my-2"></ul>
+      <p class="font-bold">Toplam: <span id="total">0</span> TL</p>
+      <button onclick="placeOrder()" class="mt-4 w-full bg-green-500 text-white py-2 rounded">Siparişi Gönder</button>
+    </div>
+  </main>
+
+  <script>
+    let cart = [];
+    function addToCart(name, price) {
+      cart.push({name, price});
+      updateCart();
+    }
+    function updateCart() {
+      const ul = document.getElementById('cart-items');
+      ul.innerHTML = cart.map(item => `<li>${item.name} - ${item.price} TL</li>`).join('');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('total').textContent = total;
+    }
+    function placeOrder() {
+      if (cart.length === 0) return alert('Sepet boş');
+      alert('Sipariş alındı! (Firebase bağlantısı sonra eklenecek)');
+      cart = [];
+      updateCart();
+    }
+  </script>
+</body>
+</html>
